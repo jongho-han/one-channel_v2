@@ -1,3 +1,4 @@
+import { browserBack } from '../app/router';
 import { hideMegaMenu, showMegaMenu } from '../components/shell/mountShell';
 import { $ } from '../core/dom';
 import { shortcut, type InstallPromptEvent } from '../features/shortcut';
@@ -9,6 +10,9 @@ import { runAction } from './actions';
 let isReturningFocus = false;
 
 export function bindGlobalEvents(): void {
+  /* 브라우저(휴대폰) 뒤로가기 → 앱 안 이전 화면 */
+  window.addEventListener('popstate', browserBack);
+
   document.addEventListener('click', event => {
     const target = (event.target as Element | null)?.closest<HTMLElement>('[data-action]');
     if (target && !(target as HTMLButtonElement).disabled) runAction(target, event);

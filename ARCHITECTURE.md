@@ -83,7 +83,7 @@ one-channel/
     │   └── auth.tsx            # 로그인·전자서명·추가인증 (시뮬레이션, 모달은 components/modal)
     │
     ├── app/
-    │   ├── router.ts           # 페이지·화면 전환, 로그인 가드, 뒤로가기
+    │   ├── router.ts           # 페이지·화면 전환, 로그인 가드, 뒤로가기(앱바·브라우저 기록 연동)
     │   └── render.ts           # 다시 그리기(redrawMain: 셸 갱신 + 본문 새로 마운트), 큰글씨 전환 시 입력 보존 후 다시 그리기
     │
     ├── controller/

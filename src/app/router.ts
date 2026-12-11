@@ -3,7 +3,8 @@ import { MENU_GROUPS, SCREEN_BY_ID } from '../data/menu';
 import { checkScreenEntry } from '../features/entryCheck';
 import { stepsOf } from '../screens/stepFlow/stepRules';
 import { STEP_FLOWS } from '../screens/stepFlows';
-import { freshScreenState, state, type Page } from '../state/store';
+import { freshScreenState, state, type Page, type Route } from '../state/store';
+import { closeModal } from '../ui/modal';
 import { render } from './render';
 
 /* 라우터 ================================================================ */
@@ -11,15 +12,39 @@ export function navigate(page: Page, screenId: string | null = null): void {
   state.history.push(state.route);
   state.route = { page, screenId };
   if (page === 'screen') state.screen = freshScreenState();
+  pushBrowserEntry();
   showNewPage();
 }
 
+/** 앱바 뒤로·취소 버튼: 이전 화면, 없으면 메인 */
 export function goBack(): void {
   const previous = state.history.pop();
   if (!previous) return navigate('home');
-  state.route = previous;
-  if (state.route.page === 'screen') state.screen = freshScreenState();
+  returnTo(previous);
+}
+
+/** 브라우저(휴대폰) 뒤로가기: 이전 화면으로. 기록을 새로 쌓지 않고, 돌아갈 화면이 없으면 메인 */
+export function browserBack(): void {
+  closeModal();   // 열린 팝업은 닫고 이전 화면으로
+  const previous = state.history.pop();
+  if (previous) return returnTo(previous);
+  if (state.route.page !== 'home') returnTo({ page: 'home', screenId: null });
+}
+
+function returnTo(route: Route): void {
+  if (state.route.page === 'login') state.pendingScreenId = null;   // 로그인하지 않고 돌아가면 이어서 열 화면 취소
+  state.route = route;
+  if (route.page === 'screen') state.screen = freshScreenState();
   showNewPage();
+}
+
+/** 화면 이동마다 브라우저 기록을 하나 쌓아 뒤로가기가 사이트를 떠나지 않고 이전 화면으로 오게 함 */
+function pushBrowserEntry(): void {
+  try {
+    window.history.pushState({ app: true }, '');
+  } catch {
+    /* 기록을 쓸 수 없는 환경: 앱바 뒤로 버튼만 사용 */
+  }
 }
 
 /** 새 화면을 그린 뒤 맨 위로 올리고 초점을 화면 제목(h1)으로 옮김 (KWCAG 9번 초점 이동) */

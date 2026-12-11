@@ -1227,6 +1227,36 @@ test('로그인: 인증하면 이어서 열 화면으로', async () => {
   assert.deepEqual(errors, []);
 });
 
+test('브라우저 뒤로가기: 메인 업무 버튼 → 로그인 화면 → 로그인 없이 뒤로가기 → 메인', () => {
+  const popState = () => window.dispatchEvent(new window.PopStateEvent('popstate', { state: window.history.state }));
+  const startLength = window.history.length;
+  click($('.quick [data-id="PY-01"]'));
+  assert.equal(window.App.state.route.page, 'login');
+  assert.equal(window.history.length, startLength + 1, '화면 이동마다 브라우저 기록 추가');
+
+  popState();
+  assert.equal(window.App.state.route.page, 'home', '뒤로가기 → 메인');
+  assert.equal(window.App.state.pendingScreenId, null, '로그인 후 이어서 열 화면 취소');
+  assert.equal(window.document.activeElement, $('#main h1'));
+  assert.equal(window.history.length, startLength + 1, '뒤로가기는 기록을 새로 쌓지 않음');
+
+  popState();
+  assert.equal(window.App.state.route.page, 'home', '더 돌아갈 화면이 없으면 메인 유지');
+
+  click($('.quick [data-id="PY-01"]'));
+  click($('[data-action="back"]'));
+  assert.equal(window.App.state.route.page, 'home', '앱바 뒤로 버튼도 메인');
+  assert.equal(window.App.state.pendingScreenId, null);
+
+  login();
+  window.App.openScreen('MY-01');
+  assert.ok($('#layer .dim'), '개인정보 유출 주의 팝업');
+  popState();
+  assert.equal($('#layer .dim'), null, '뒤로가기 하면 열린 팝업도 닫힘');
+  assert.equal(window.App.state.route.page, 'home');
+  assert.deepEqual(errors, []);
+});
+
 /* ---- 모달 (#layer): 내용 기준 화면 · 초점 관리 · 인증 · 바로가기 ---- */
 const layerGolden = name => assertMatchesGolden(`modal-${name}`, '#layer');
 const escape = () => window.document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
