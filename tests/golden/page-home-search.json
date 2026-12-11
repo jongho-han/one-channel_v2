@@ -882,7 +882,7 @@
           {
            "tag": "span",
            "attrs": {
-            "class": "ic"
+            "class": "ic tone-green"
            },
            "children": [
             {
@@ -896,14 +896,14 @@
               {
                "tag": "path",
                "attrs": {
-                "d": "M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"
+                "d": "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"
                },
                "children": []
               },
               {
                "tag": "path",
                "attrs": {
-                "d": "M14 3v6h6M12 12v6M9 15h6"
+                "d": "M14 3v5h5M9 14l2 2 4-4"
                },
                "children": []
               }
@@ -925,7 +925,7 @@
           {
            "tag": "span",
            "attrs": {
-            "class": "ic"
+            "class": "ic tone-sky"
            },
            "children": [
             {
@@ -939,14 +939,7 @@
               {
                "tag": "path",
                "attrs": {
-                "d": "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"
-               },
-               "children": []
-              },
-              {
-               "tag": "path",
-               "attrs": {
-                "d": "M9 12l2 2 4-4"
+                "d": "M12 3l7 3v5.5c0 4.6-3 8.2-7 9.5-4-1.3-7-4.9-7-9.5V6z"
                },
                "children": []
               }
@@ -968,7 +961,7 @@
           {
            "tag": "span",
            "attrs": {
-            "class": "ic"
+            "class": "ic tone-orange"
            },
            "children": [
             {
@@ -1015,7 +1008,7 @@
           {
            "tag": "span",
            "attrs": {
-            "class": "ic"
+            "class": "ic tone-indigo"
            },
            "children": [
             {
@@ -1060,7 +1053,7 @@
           {
            "tag": "span",
            "attrs": {
-            "class": "ic"
+            "class": "ic tone-pink"
            },
            "children": [
             {
@@ -1074,14 +1067,30 @@
               {
                "tag": "path",
                "attrs": {
-                "d": "M6 3h9l4 4v14H6z"
+                "d": "M10 18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2"
                },
                "children": []
               },
               {
                "tag": "path",
                "attrs": {
-                "d": "M15 3v4h4M9 12h7M9 16h4"
+                "d": "M8 7.5h8M8 11h4.5"
+               },
+               "children": []
+              },
+              {
+               "tag": "circle",
+               "attrs": {
+                "cx": "15",
+                "cy": "15",
+                "r": "2.5"
+               },
+               "children": []
+              },
+              {
+               "tag": "path",
+               "attrs": {
+                "d": "M13.5 17v4l1.5-1 1.5 1v-4"
                },
                "children": []
               }
@@ -1103,7 +1112,7 @@
           {
            "tag": "span",
            "attrs": {
-            "class": "ic"
+            "class": "ic tone-gray"
            },
            "children": [
             {
@@ -1148,7 +1157,7 @@
           {
            "tag": "span",
            "attrs": {
-            "class": "ic"
+            "class": "ic tone-mint"
            },
            "children": [
             {
@@ -1193,7 +1202,7 @@
           {
            "tag": "span",
            "attrs": {
-            "class": "ic"
+            "class": "ic tone-purple"
            },
            "children": [
             {

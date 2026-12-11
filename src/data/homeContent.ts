@@ -2,9 +2,12 @@ import type { IconName } from '../components/Icon';
 
 type Link = readonly [label: string, screenId: string];
 
+/** 자주 찾는 업무 아이콘 타일 색 (app.css 1절 --qt-* 토큰) */
+export type QuickTone = 'green' | 'sky' | 'orange' | 'indigo' | 'pink' | 'gray' | 'mint' | 'purple';
+
 export interface HomeContent {
   popular: readonly Link[];
-  quickTasks: readonly (readonly [screenId: string, label: string, icon: IconName])[];
+  quickTasks: readonly (readonly [screenId: string, label: string, icon: IconName, tone: QuickTone])[];
   todos: readonly { id: string; tone: string; icon: IconName; title: string; desc: string }[];
   lifeGuides: readonly (readonly [title: string, desc: string, links: readonly Link[]])[];
 }
@@ -12,8 +15,10 @@ export interface HomeContent {
 export const HOME: HomeContent = {
   popular: [['실손 청구', 'PY-01'], ['약관대출', 'LN-02'], ['연말정산', 'CF-01'], ['자동이체 변경', 'PM-02'], ['해지환급금', 'CF-04']],
   quickTasks: [
-    ['PY-01', '보험금 청구', 'claim'], ['CT-01', '내 계약 조회', 'shield'], ['PM-01', '보험료 납입', 'card'], ['LN-02', '보험계약대출', 'won'],
-    ['CF-01', '연말정산 증명서', 'cert'], ['MY-01', '주소·연락처 변경', 'pin'], ['PY-03', '숨은 보험금 찾기', 'find'], ['PM-02', '자동이체 변경', 'swap'],
+    ['PY-01', '보험금 청구', 'claimCheck', 'green'], ['CT-01', '내 계약 조회', 'shieldPlain', 'sky'],
+    ['PM-01', '보험료 납입', 'card', 'orange'], ['LN-02', '보험계약대출', 'won', 'indigo'],
+    ['CF-01', '연말정산 증명서', 'certRibbon', 'pink'], ['MY-01', '주소·연락처 변경', 'pin', 'gray'],
+    ['PY-03', '숨은 보험금 찾기', 'find', 'mint'], ['PM-02', '자동이체 변경', 'swap', 'purple'],
   ],
   todos: [
     { id: 'PY-02', tone: 'red',   icon: 'alert', title: '보완서류 1건 요청',           desc: '통원치료 청구(C2609-00871) · 진료비 세부내역서를 올려 주세요.' },

@@ -89,7 +89,7 @@ function QuickSection() {
     <section className="sec"><div className="wrap">
       <div className="sec-h"><div><h2>자주 찾는 업무</h2></div><button className="link" data-action="nav" data-page="all">전체메뉴 <Icon name="chev" /></button></div>
       <div className="quick">
-        {HOME.quickTasks.map(([id, label, icon]) => <button key={id} className="q" data-action="open" data-id={id}><span className="ic"><Icon name={icon} /></span>{label}</button>)}
+        {HOME.quickTasks.map(([id, label, icon, tone]) => <button key={id} className="q" data-action="open" data-id={id}><span className={`ic tone-${tone}`}><Icon name={icon} /></span>{label}</button>)}
       </div>
     </div></section>
   );

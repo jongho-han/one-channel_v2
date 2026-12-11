@@ -32,6 +32,14 @@ describe('HomePage', () => {
     expect(symbol?.classList.contains('logo-symbol')).toBe(true);
     expect(symbol?.getAttribute('aria-hidden')).toBe('true');
   });
+  test('자주 찾는 업무: 업무별 색 타일 아이콘 8개(장식), 메뉴명 버튼', () => {
+    render(<HomePage isLoggedIn={false} search={() => []} onOpen={noop} announce={noop} />);
+    const buttons = Array.from(document.querySelectorAll<HTMLElement>('.quick .q'));
+    expect(buttons.map(button => button.textContent)).toEqual(['보험금 청구', '내 계약 조회', '보험료 납입', '보험계약대출', '연말정산 증명서', '주소·연락처 변경', '숨은 보험금 찾기', '자동이체 변경']);
+    const tones = buttons.map(button => button.querySelector('.ic')?.className);
+    expect(tones).toEqual(['ic tone-green', 'ic tone-sky', 'ic tone-orange', 'ic tone-indigo', 'ic tone-pink', 'ic tone-gray', 'ic tone-mint', 'ic tone-purple']);
+    buttons.forEach(button => expect(button.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true'));
+  });
 });
 
 describe('AllMenuPage', () => {

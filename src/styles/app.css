@@ -26,6 +26,11 @@
   --red: #C82014;   --red-soft: #FCEDEC;
   --amber: #8F5800; --amber-soft: #FFF5E1;
   --blue: #2558C4;  --blue-soft: #EAF1FD;
+  /* 메인 자주 찾는 업무 아이콘 타일 (면 · 아이콘) */
+  --qt-green: #E3F3EE;  --qt-green-ink: #00754A;   --qt-sky: #E3F1FA;    --qt-sky-ink: #1D6FA5;
+  --qt-orange: #FDEBDC; --qt-orange-ink: #C2570C;  --qt-indigo: #E6EBFC; --qt-indigo-ink: #2F55D4;
+  --qt-pink: #FCE7EE;   --qt-pink-ink: #C0265A;    --qt-gray: #ECEFF2;   --qt-gray-ink: #4B5563;
+  --qt-mint: #E1F4E6;   --qt-mint-ink: #1E8A4C;    --qt-purple: #ECE8FB; --qt-purple-ink: #6A4FCF;
   /* 형태 */
   --font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', '맑은 고딕', sans-serif;
   --r: 12px;  --pill: 50px;
@@ -296,10 +301,19 @@ ul.dots li::marker { color: var(--brand); }
 
 /* 자주 찾는 업무 */
 .quick { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; }
-.q { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 8px 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); text-align: center; font-size: 14.5px; font-weight: 600; transition: transform .15s, border-color .15s; }
-.q:hover { border-color: var(--brand); transform: translateY(-2px); }
-.q .ic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--brand-soft); color: var(--brand-ink); }
+.q { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px 4px; border: 0; border-radius: var(--r); background: transparent; text-align: center; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.q .ic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--brand-soft); color: var(--brand-ink); transition: transform .15s; }
+.q:hover .ic { transform: translateY(-2px); }
+.q:active .ic { transform: scale(.95); }
 .q .ic svg.i { width: 26px; height: 26px; }
+.q .ic.tone-green  { background: var(--qt-green);  color: var(--qt-green-ink); }
+.q .ic.tone-sky    { background: var(--qt-sky);    color: var(--qt-sky-ink); }
+.q .ic.tone-orange { background: var(--qt-orange); color: var(--qt-orange-ink); }
+.q .ic.tone-indigo { background: var(--qt-indigo); color: var(--qt-indigo-ink); }
+.q .ic.tone-pink   { background: var(--qt-pink);   color: var(--qt-pink-ink); }
+.q .ic.tone-gray   { background: var(--qt-gray);   color: var(--qt-gray-ink); }
+.q .ic.tone-mint   { background: var(--qt-mint);   color: var(--qt-mint-ink); }
+.q .ic.tone-purple { background: var(--qt-purple); color: var(--qt-purple-ink); }
 
 /* 이럴 땐 이렇게 */
 .life { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
@@ -784,8 +798,8 @@ html.big .inp { border-width: 2px; }
   .hero h1 { font-size: 25px; }
   .hero .lead { margin-bottom: 16px; font-size: 14.5px; }
   .quick { grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .q { gap: 8px; padding: 14px 4px 12px; border-radius: 12px; font-size: 12.5px; }
-  .q .ic { width: 42px; height: 42px; }
+  .q { gap: 8px; padding: 8px 2px; font-size: 12.5px; }
+  .q .ic { width: 48px; height: 48px; border-radius: 14px; }
   .todo, .two, .am { grid-template-columns: 1fr; }
   .life { grid-template-columns: 1fr 1fr; }
 
