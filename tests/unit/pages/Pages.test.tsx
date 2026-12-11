@@ -40,6 +40,17 @@ describe('HomePage', () => {
     expect(tones).toEqual(['ic tone-green', 'ic tone-sky', 'ic tone-orange', 'ic tone-indigo', 'ic tone-pink', 'ic tone-gray', 'ic tone-mint', 'ic tone-purple']);
     buttons.forEach(button => expect(button.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true'));
   });
+
+  test('고객센터: 청구서류 받기 옆 자주하는질문(FAQ) — 회사 홈페이지 새 창 링크', () => {
+    render(<HomePage isLoggedIn={false} search={() => []} onOpen={noop} announce={noop} />);
+    const faq = screen.getByRole('link', { name: /^자주하는질문\(FAQ\)\s?\(새 창\)$/ });
+    expect(faq.getAttribute('href')).toBe('https://www.imlifeins.co.kr/BB/BB_A010.do');
+    expect(faq.getAttribute('target')).toBe('_blank');
+    expect(faq.getAttribute('rel')).toBe('noopener noreferrer');
+    expect(faq.className).toBe('btn sm');
+    const claimDocs = screen.getByRole('button', { name: '청구서류 받기' });
+    expect(claimDocs.nextElementSibling).toBe(faq);
+  });
 });
 
 describe('AllMenuPage', () => {

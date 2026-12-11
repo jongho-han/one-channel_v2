@@ -10,6 +10,7 @@ export const APP = {
   specVersion: 'v3.7',                 // 기준 메뉴정의서 버전
   today: '2026.10.02',                 // 샘플 데이터 기준일
   callCenter: '1588-4770',             // 고객센터 전화
+  faqUrl: 'https://www.imlifeins.co.kr/BB/BB_A010.do',   // 메인 고객센터 「자주하는질문(FAQ)」 회사 홈페이지(새 창)
   storageKeys: { largeText: 'im_big' },
   shortcut: {
     name: 'iM라이프 사이버창구',

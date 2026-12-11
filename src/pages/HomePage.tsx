@@ -130,6 +130,7 @@ function NoticeSection() {
         <p>평일 09:00~18:00 · 사고보험금 접수 24시간(모바일)</p>
         <div className="row">
           <button className="btn sm" data-action="open" data-id="CS-01">청구서류 받기</button>
+          <a className="btn sm" href={APP.faqUrl} target="_blank" rel="noopener noreferrer">자주하는질문(FAQ)<span className="sr-only"> (새 창)</span></a>
         </div>
       </div>
     </div></section>

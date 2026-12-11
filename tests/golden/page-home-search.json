@@ -1946,6 +1946,27 @@
            "children": [
             "청구서류 받기"
            ]
+          },
+          {
+           "tag": "a",
+           "attrs": {
+            "class": "btn sm",
+            "href": "https://www.imlifeins.co.kr/BB/BB_A010.do",
+            "rel": "noopener noreferrer",
+            "target": "_blank"
+           },
+           "children": [
+            "자주하는질문(FAQ)",
+            {
+             "tag": "span",
+             "attrs": {
+              "class": "sr-only"
+             },
+             "children": [
+              "(새 창)"
+             ]
+            }
+           ]
           }
          ]
         }
